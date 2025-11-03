@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mlflow-kafka-ext"
+version = "0.1.0"
+description = "Extension for MLflow client that streams metrics and params to Kafka in batches."
+authors = [
+  { name = "Your Name", email = "you@example.com" }
+]
+license = "MIT"
+requires-python = ">=3.8"
+dependencies = [
+  "mlflow>=2.0.0",
+  "kafka-python>=2.0.2",
+]

@@ -1,6 +1,7 @@
 services:
   zookeeper:
     image: confluentinc/cp-zookeeper:7.0.1
+    platform: linux/amd64
     environment:
       ZOOKEEPER_CLIENT_PORT: 2181
       ZOOKEEPER_TICK_TIME: 2000
@@ -9,6 +10,7 @@ services:
 
   kafka:
     image: confluentinc/cp-kafka:7.0.1
+    platform: linux/amd64
     ports:
       - "9092:9092"
     environment:
@@ -24,13 +26,14 @@ services:
     build:
       context: .
       dockerfile: mlflow.server.dockerfile
+    platform: linux/amd64
     container_name: mlflow
     depends_on:
       - kafka
     environment:
-      - MLFLOW_TRACKING_URI=http://0.0.0.0:5000
+      - MLFLOW_TRACKING_URI=http://0.0.0.0:5001
     ports:
-      - "5000:5000"
+      - "5001:5001"
     volumes:
       - ./mlruns:/mlruns
       - ../:/app
@@ -39,3 +42,4 @@ services:
       --backend-store-uri sqlite:///mlflow.db
       --default-artifact-root /mlruns
       --host 0.0.0.0
+      --port 5001
